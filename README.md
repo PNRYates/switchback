@@ -1,16 +1,26 @@
 # Switchback
 
-Give it a starting point and a distance. Get a cycling loop you can load onto a bike computer, plus a breakdown of where it takes you.
+**Switchback is an offline cycling route planner for NSW and the ACT.** It runs on the Linux command line and turns a starting point and a target distance into a GPX track you can load onto a bike computer.
+
+I built it for rides where I know how far I want to go but have no particular destination in mind. Instead of picking a series of turns on a map and checking the distance after each change, I can ask for a 20 km circuit from a nearby junction. Switchback picks intermediate stops, finds a way back and checks the resulting roads and paths against OpenStreetMap bicycle access rules.
 
 ![A Sydney loop requested at 20 km, returned at 19.78 km with no repeated segments](examples/loop.png)
 
 [Example request](examples/request.json) · [Route report](examples/result.json) · [Search algorithm](switchback/bike_loop.py) · [Tests](https://github.com/PNRYates/switchback/actions/workflows/tests.yml)
 
-## Why a loop is harder than a route
+## Planning a ride
 
-The easiest way to ride 20 km is to ride 10 km and turn around. I wanted a circuit. Switchback looks for a way home that avoids repeating the outward ride and checks whether the map supports cycling on each section.
+**For a loop**, give Switchback one location and a target of 5–60 km. It looks for a circuit that finishes where it started, stays within 10% of the requested distance and limits how much ground you cover twice.
 
-In the Sydney example, the first search found a path without confirmed bicycle access. The second avoided it and returned a **19.78 km loop with zero repeated metres**. The result still included **3.02 km of primary or trunk roads**. That's why the report shows road exposure alongside distance. Mapped access says little about traffic or comfort.
+**For a ride with a destination**, supply 2–20 stops in order. For example, you can plan a ride from a station to a café via a particular park. The same bicycle access checks apply to each leg.
+
+A successful search gives you two things. The **GPX file** contains the track to follow. The **route report** tells you how much of the ride follows cycleways, permitted paths and main roads. It highlights specific stretches of major roads so you can decide whether you actually want to ride them. If the planner can't verify a route, it explains why and leaves the output file untouched.
+
+## A 20 km ride in Sydney
+
+The [example request](examples/request.json) starts at the junction of Grandview Street and Alma Street in Pymble. The planner found a path where it couldn't confirm bicycle access, excluded that section and tried again.
+
+The [result](examples/result.json) was a **19.78 km circuit with no repeated segments**. It included 3.91 km on cycleways or bicycle-permitted paths and 3.02 km on primary or trunk roads. One stretch of Delhi Road accounted for 2.35 km of that last figure. That's useful to know before loading the track onto a bike computer, especially if you're looking for a quiet ride.
 
 ## Try it without downloading a map
 
@@ -42,7 +52,7 @@ python -m switchback build "$PBF" --utc "$SOURCE_UTC"
 python -m switchback ride ride.gpx < examples/request.json
 ```
 
-Edit the request for a different public junction and a target of 5–60 km. An ordered list of 2–20 longitude/latitude objects also works for point-to-point rides. Map coverage depends on the supplied file. Each build needs an empty destination path that doesn't already exist. Set `SWITCHBACK_DATA` to use a different path from `./map`.
+For another route, edit the coordinates in the request. Map coverage depends on the supplied file. The build creates a new directory at `./map`. To keep several extracts, set `SWITCHBACK_DATA` to a different directory before building and use the same setting when planning.
 
 The planner runs offline. GPX files contain coordinates. Requests go through stdin and existing tracks are never overwritten. Incomplete tags, changed signs and closures can all make a route unsuitable.
 

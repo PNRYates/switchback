@@ -1,0 +1,6 @@
+map/
+*.osm.pbf
+*.gpx
+.venv/
+__pycache__/
+.ruff_cache/

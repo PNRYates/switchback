@@ -1,0 +1,88 @@
+{
+  "points": 813,
+  "breaks": [
+    0,
+    283,
+    570,
+    812
+  ],
+  "visits": 322,
+  "maxSnapM": 0.0,
+  "metres": 19784.29,
+  "sourceUTC": "2026-12-18T21:21:19Z",
+  "release": "4f2678bf3fa9d5d7480b78c20214c2ea9fe4d7c86ff5fff80e0e9015b7ba18a4",
+  "loop": {
+    "targetKm": 20.0,
+    "errorPct": -1.079,
+    "repeatedMetres": 0,
+    "compactness": 0.4208,
+    "cyclePathMetres": 3910.6,
+    "mainRoadMetres": 9766.58,
+    "primaryOrTrunkMetres": 3023.0,
+    "originSnapM": 0.0
+  },
+  "graph": "4f2678bf3fa9d5d7",
+  "attempts": 2,
+  "avoided": [
+    {
+      "leg": 3,
+      "edge": 10038012250466,
+      "way": 563004271,
+      "forward": false,
+      "first": 652,
+      "last": 657,
+      "reason": "unconfirmedPath"
+    }
+  ],
+  "roads": {
+    "cyclePathMetres": 3910.6,
+    "mainRoadMetres": 9766.58,
+    "primaryOrTrunkMetres": 3023.0,
+    "highlights": [
+      {
+        "name": "Pacific Highway",
+        "highway": "trunk",
+        "fromM": 95,
+        "toM": 336,
+        "metres": 241
+      },
+      {
+        "name": "Delhi Road",
+        "highway": "primary",
+        "fromM": 7875,
+        "toM": 10224,
+        "metres": 2349
+      },
+      {
+        "name": null,
+        "highway": "trunk_link",
+        "fromM": 18637,
+        "toM": 18689,
+        "metres": 52
+      },
+      {
+        "name": null,
+        "highway": "trunk_link",
+        "fromM": 18741,
+        "toM": 18852,
+        "metres": 111
+      },
+      {
+        "name": null,
+        "highway": "trunk_link",
+        "fromM": 18852,
+        "toM": 18928,
+        "metres": 76
+      },
+      {
+        "name": "Mona Vale Road",
+        "highway": "trunk",
+        "fromM": 18928,
+        "toM": 18982,
+        "metres": 54
+      }
+    ],
+    "otherStretches": 23
+  },
+  "credit": "\u00a9 OpenStreetMap contributors \u2014 https://www.openstreetmap.org/copyright (ODbL 1.0)"
+}
